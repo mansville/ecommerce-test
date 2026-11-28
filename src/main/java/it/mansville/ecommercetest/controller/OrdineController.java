@@ -52,7 +52,7 @@ public class OrdineController {
         return ResponseEntity.ok(ordineService.totaleDaConsegnare());
     }
 
-    @PatchMapping("/{id}")
+    @PostMapping("/{id}/consegna")
     @Operation(summary = "Cambia lo stato di uno specifico ordine, impostandolo come consegnato")
     public ResponseEntity<Void> consegna(@PathVariable @Positive Integer id) {
         ordineService.consegna(id);

@@ -44,8 +44,7 @@ public class ClienteController {
     @GetMapping("/codice-fiscale/{codiceFiscale}")
     @Operation(summary = "Cerca un cliente con uno specifico codice fiscale")
     public ResponseEntity<ClienteResponseDTO> cercaPerCodiceFiscale(
-            @PathVariable @NotBlank
-            @Pattern(regexp = "^[A-Z]{6}[0-9]{2}[A-Z][0-9]{2}[A-Z][0-9]{3}[A-Z]$")
+            @PathVariable @NotBlank @Pattern(regexp = "^[A-Z]{6}[0-9]{2}[A-Z][0-9]{2}[A-Z][0-9]{3}[A-Z]$")
             String codiceFiscale) {
         return clienteService.cercaPerCodiceFiscale(codiceFiscale)
                 .map(clienteMapper::toDTO)
@@ -55,9 +54,7 @@ public class ClienteController {
 
     @GetMapping("/email/{email}")
     @Operation(summary = "Cerca un cliente con uno specifico indirizzo email")
-    public ResponseEntity<ClienteResponseDTO> cercaPerEmail(
-            @PathVariable @NotBlank @Email
-            String email) {
+    public ResponseEntity<ClienteResponseDTO> cercaPerEmail(@PathVariable @NotBlank @Email String email) {
         return clienteService.cercaPerEmail(email)
                 .map(clienteMapper::toDTO)
                 .map(ResponseEntity::ok)

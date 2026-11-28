@@ -42,8 +42,7 @@ public class ProdottoController {
 
     @GetMapping("/{codice}")
     @Operation(summary = "Cerca un prodotto con uno specifico codice")
-    public ResponseEntity<ProdottoResponseDTO> cercaPerCodice(
-            @PathVariable @NotBlank String codice) {
+    public ResponseEntity<ProdottoResponseDTO> cercaPerCodice(@PathVariable @NotBlank String codice) {
         var prodotto = prodottoService.cercaPerCodice(codice);
 
         if (prodotto == null) {

@@ -133,7 +133,7 @@ class OrdineControllerTest {
                 .andReturn();
         var id = Integer.parseInt(result.getResponse().getContentAsString());
 
-        mockMvc.perform(patch("/api/ordini/{id}", id))
+        mockMvc.perform(post("/api/ordini/{id}/consegna", id))
                 .andExpect(status().isNoContent());
 
         var ordine = ordineRepository.findById(id).orElseThrow();
