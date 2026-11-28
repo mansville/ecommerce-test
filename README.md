@@ -11,7 +11,7 @@
 
 Questo progetto rappresenta una simulazione di backend per un piccolo **E-Commerce**.
 
-L'applicazione è sviluppata con **Java 21** e **Spring Boot 4.1.2** e adotta un'architettura di tipo enterprise basata su layer **(Controller, Service, Repository)**, esponendo **API REST** documentate con **OpenAPI / Swagger**.
+L'applicazione è sviluppata con **Java 21** e **Spring Boot 4.1.2** e adotta un'architettura di tipo enterprise basata su layer **(Controller, Service, Repository)**, esponendo **API REST** documentate con **OpenAPI / Swagger** e un endpoint **Actuator** per l'health check.
 
 ### Funzionalità
 
@@ -108,10 +108,11 @@ docker compose up -d
 Quando l'applicazione è in esecuzione con il profilo predefinito `dev`, sono accessibili nel browser i seguenti endpoint di gestione, collaudo e documentazione:
 
 | Strumento          | Endpoint                                                                   | Note                                                                                                                  |
-|:-------------------|:---------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------|
+|:-------------------|:---------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------|
+| **Actuator**     | [`http://localhost:8080/actuator/health`](http://localhost:8080/actuator/health) | API per il monitoraggio dello stato applicativo corrente                                                         |
 | **Console H2**     | [`http://localhost:8080/h2`](http://localhost:8080/h2)                     | **Url**: `jdbc:h2:mem:test;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE`<br>**Username**: `test`<br>**Password**: `test` |
 | **OpenAPI (JSON)** | [`http://localhost:8080/docs`](http://localhost:8080/docs)                 | Documentazione OpenAPI 3.0 in formato JSON                                                                            |
 | **Swagger UI**     | [`http://localhost:8080/swagger.html`](http://localhost:8080/swagger.html) | Interfaccia interattiva per esplorare e testare le API REST                                                           |
 
 > [!TIP]
-> Con il profilo Spring `prod`, sia la console H2 sia OpenAPI / Swagger UI sono intenzionalmente disabilitati per rispettare la sicurezza degli ambienti di produzione.
+> Con il profilo Spring `prod`, sia la console H2 sia OpenAPI / Swagger UI sono intenzionalmente disabilitati per rispettare la sicurezza degli ambienti di produzione, mentre l'endpoint Actuator è spostato sulla porta 8081 per consentire la verifica interna dell'health check senza esporre nulla pubblicamente.

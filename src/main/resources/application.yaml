@@ -6,3 +6,16 @@ spring:
   threads:
     virtual:
       enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  datasource:
+    username: test
+    password: test
+management:
+  endpoints:
+    access:
+      default: none
+  endpoint:
+    health:
+      access: read_only
