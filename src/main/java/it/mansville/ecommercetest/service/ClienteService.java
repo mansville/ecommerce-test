@@ -9,6 +9,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Optional;
+
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
@@ -37,11 +39,11 @@ public class ClienteService {
         return clienteRepository.findAll(pageable);
     }
 
-    public Cliente cercaPerCodiceFiscale(String codiceFiscale) {
-        return clienteRepository.findByCodiceFiscale(codiceFiscale).orElse(null);
+    public Optional<Cliente> cercaPerCodiceFiscale(String codiceFiscale) {
+        return clienteRepository.findByCodiceFiscale(codiceFiscale);
     }
 
-    public Cliente cercaPerEmail(String email) {
-        return clienteRepository.findByEmail(email).orElse(null);
+    public Optional<Cliente> cercaPerEmail(String email) {
+        return clienteRepository.findByEmail(email);
     }
 }

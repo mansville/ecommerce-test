@@ -47,13 +47,10 @@ public class ClienteController {
             @PathVariable @NotBlank
             @Pattern(regexp = "^[A-Z]{6}[0-9]{2}[A-Z][0-9]{2}[A-Z][0-9]{3}[A-Z]$")
             String codiceFiscale) {
-        var cliente = clienteService.cercaPerCodiceFiscale(codiceFiscale);
-
-        if (cliente == null) {
-            return ResponseEntity.notFound().build();
-        }
-
-        return ResponseEntity.ok(clienteMapper.toDTO(cliente));
+        return clienteService.cercaPerCodiceFiscale(codiceFiscale)
+                .map(clienteMapper::toDTO)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @GetMapping("/email/{email}")
@@ -61,12 +58,9 @@ public class ClienteController {
     public ResponseEntity<ClienteResponseDTO> cercaPerEmail(
             @PathVariable @NotBlank @Email
             String email) {
-        var cliente = clienteService.cercaPerEmail(email);
-
-        if (cliente == null) {
-            return ResponseEntity.notFound().build();
-        }
-
-        return ResponseEntity.ok(clienteMapper.toDTO(cliente));
+        return clienteService.cercaPerEmail(email)
+                .map(clienteMapper::toDTO)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 }

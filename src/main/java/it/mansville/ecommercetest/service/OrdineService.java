@@ -24,12 +24,10 @@ public class OrdineService {
     @Transactional
     public Integer crea(CreaOrdineCommand command) {
         var ordine = new Ordine();
-        var cliente = clienteService.cercaPerCodiceFiscale(command.codiceFiscale());
 
-        if (cliente == null) {
-            throw new IllegalArgumentException("Creazione Ordine fallito - Cliente con CF %s non trovato"
-                    .formatted(command.codiceFiscale()));
-        }
+        var cliente = clienteService.cercaPerCodiceFiscale(command.codiceFiscale())
+                .orElseThrow(() -> new IllegalArgumentException("Creazione Ordine fallito - Cliente con CF %s non trovato"
+                        .formatted(command.codiceFiscale())));
 
         ordine.setCliente(cliente);
 

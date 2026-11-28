@@ -45,7 +45,7 @@ class ClienteServiceTest {
 
         when(clienteRepository.findByCodiceFiscale("NCCMNL93T26A944D")).thenReturn(Optional.of(cliente));
         var clientePerCodiceFiscale = clienteService.cercaPerCodiceFiscale("NCCMNL93T26A944D");
-        assertThat(clientePerCodiceFiscale).isNotNull();
+        assertThat(clientePerCodiceFiscale).isPresent();
         verify(clienteRepository).findByCodiceFiscale("NCCMNL93T26A944D");
     }
 }

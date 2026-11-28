@@ -59,7 +59,7 @@ class OrdineServiceTest {
         ordine.setCliente(cliente);
         ordine.addDettaglio(dettaglio);
 
-        when(clienteService.cercaPerCodiceFiscale("NCCMNL93T26A944D")).thenReturn(cliente);
+        when(clienteService.cercaPerCodiceFiscale("NCCMNL93T26A944D")).thenReturn(Optional.of(cliente));
         when(prodottoService.aggiornaStock("PROD-001", -5)).thenReturn(prodotto);
         when(ordineRepository.save(any(Ordine.class))).thenReturn(ordine);
         var ordineSaved = ordineService.crea(new CreaOrdineCommand("NCCMNL93T26A944D", Map.of("PROD-001", 5)));
