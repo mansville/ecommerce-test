@@ -22,7 +22,7 @@ class ProdottoServiceTest {
     private ProdottoRepository prodottoRepository;
 
     @InjectMocks
-    private ProdottoService prodottoService;
+    private ProdottoServiceImpl prodottoService;
 
     @Test
     void testCreateFindUpdate() {

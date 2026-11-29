@@ -25,16 +25,16 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class OrdineServiceTest {
     @Mock
-    private ClienteService clienteService;
+    private ClienteServiceImpl clienteService;
 
     @Mock
-    private ProdottoService prodottoService;
+    private ProdottoServiceImpl prodottoService;
 
     @Mock
     private OrdineRepository ordineRepository;
 
     @InjectMocks
-    private OrdineService ordineService;
+    private OrdineServiceImpl ordineService;
 
     @Test
     void testCreateAndDelete() {

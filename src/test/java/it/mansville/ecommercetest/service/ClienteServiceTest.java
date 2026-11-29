@@ -22,7 +22,7 @@ class ClienteServiceTest {
     private ClienteRepository clienteRepository;
 
     @InjectMocks
-    private ClienteService clienteService;
+    private ClienteServiceImpl clienteService;
 
     @Test
     void testCreateAndFind() {
