@@ -1,6 +1,7 @@
 package it.mansville.ecommercetest.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import it.mansville.ecommercetest.command.AggiornaStockCommand;
 import it.mansville.ecommercetest.dto.ProdottoRequestDTO;
 import it.mansville.ecommercetest.model.Prodotto;
 import it.mansville.ecommercetest.repository.ProdottoRepository;
@@ -72,7 +73,8 @@ class ProdottoControllerTest {
         creaProdottoSalvataggio();
 
         mockMvc.perform(patch("/api/prodotti/{codice}", "PROD-001")
-                .param("variazione", "-15"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(new AggiornaStockCommand(-15))))
                 .andExpect(status().isConflict());
 
         var prodotto = prodottoRepository.findByCodice("PROD-001").orElseThrow();
