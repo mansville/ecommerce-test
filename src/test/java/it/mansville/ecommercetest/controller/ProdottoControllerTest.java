@@ -1,7 +1,6 @@
 package it.mansville.ecommercetest.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import it.mansville.ecommercetest.dto.ProdottoRequestDTO;
 import it.mansville.ecommercetest.model.Prodotto;
 import it.mansville.ecommercetest.repository.ProdottoRepository;
@@ -22,23 +21,13 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 class ProdottoControllerTest {
-    private final ObjectMapper objectMapper = new ObjectMapper().registerModule(new JavaTimeModule());
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Autowired
     private MockMvc mockMvc;
 
     @Autowired
     private ProdottoRepository prodottoRepository;
-
-    private void creaProdottoSalvataggio() {
-        var prodotto = new Prodotto();
-
-        prodotto.setCodice("PROD-001");
-        prodotto.setNome("HP Notebook");
-        prodotto.setStock(10);
-
-        prodottoRepository.save(prodotto);
-    }
 
     @Test
     void crea() throws Exception {
@@ -88,5 +77,15 @@ class ProdottoControllerTest {
 
         var prodotto = prodottoRepository.findByCodice("PROD-001").orElseThrow();
         assertThat(prodotto.getStock()).isEqualTo(10);
+    }
+
+    private void creaProdottoSalvataggio() {
+        var prodotto = new Prodotto();
+
+        prodotto.setCodice("PROD-001");
+        prodotto.setNome("HP Notebook");
+        prodotto.setStock(10);
+
+        prodottoRepository.save(prodotto);
     }
 }

@@ -2,13 +2,13 @@ package it.mansville.ecommercetest.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import it.mansville.ecommercetest.command.AggiornaStockCommand;
 import it.mansville.ecommercetest.dto.ProdottoRequestDTO;
 import it.mansville.ecommercetest.dto.ProdottoResponseDTO;
 import it.mansville.ecommercetest.mapper.ProdottoMapper;
 import it.mansville.ecommercetest.service.ProdottoService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -56,7 +56,7 @@ public class ProdottoController {
     @Operation(summary = "Tenta l'aggiornamento dello stock di un prodotto con uno specifico codice, restituendo un riepilogo della situazione aggiornata")
     public ResponseEntity<ProdottoResponseDTO> aggiornaStock(
             @PathVariable @NotBlank String codice,
-            @RequestParam @NotNull Integer variazione) {
-        return ResponseEntity.ok(prodottoMapper.toDTO(prodottoService.aggiornaStock(codice, variazione)));
+            @RequestBody @Valid AggiornaStockCommand command) {
+        return ResponseEntity.ok(prodottoMapper.toDTO(prodottoService.aggiornaStock(codice, command.variazione())));
     }
 }

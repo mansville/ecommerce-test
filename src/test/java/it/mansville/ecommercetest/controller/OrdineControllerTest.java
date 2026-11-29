@@ -1,7 +1,6 @@
 package it.mansville.ecommercetest.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import it.mansville.ecommercetest.dto.DettaglioOrdineRequestDTO;
 import it.mansville.ecommercetest.dto.OrdineRequestDTO;
 import it.mansville.ecommercetest.model.Cliente;
@@ -30,7 +29,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 class OrdineControllerTest {
-    private final ObjectMapper objectMapper = new ObjectMapper().registerModule(new JavaTimeModule());
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Autowired
     private MockMvc mockMvc;
@@ -43,28 +42,6 @@ class OrdineControllerTest {
 
     @Autowired
     private OrdineRepository ordineRepository;
-
-    private void creaCliente() {
-        var cliente = new Cliente();
-
-        cliente.setNome("Manuel");
-        cliente.setCognome("Nucci");
-        cliente.setDataNascita(LocalDate.of(1993, 12, 26));
-        cliente.setCodiceFiscale("NCCMNL93T26A944D");
-        cliente.setEmail("manuel.nucci.52@gmail.com");
-
-        clienteRepository.save(cliente);
-    }
-
-    private void creaProdotto() {
-        var prodotto = new Prodotto();
-
-        prodotto.setCodice("PROD-001");
-        prodotto.setNome("HP Notebook");
-        prodotto.setStock(10);
-
-        prodottoRepository.save(prodotto);
-    }
 
     @Test
     void crea() throws Exception {
@@ -162,5 +139,27 @@ class OrdineControllerTest {
 
         var prodottoDopo = prodottoRepository.findByCodice("PROD-001").orElseThrow();
         assertThat(prodottoDopo.getStock()).isEqualTo(10);
+    }
+
+    private void creaCliente() {
+        var cliente = new Cliente();
+
+        cliente.setNome("Manuel");
+        cliente.setCognome("Nucci");
+        cliente.setDataNascita(LocalDate.of(1993, 12, 26));
+        cliente.setCodiceFiscale("NCCMNL93T26A944D");
+        cliente.setEmail("manuel.nucci.52@gmail.com");
+
+        clienteRepository.save(cliente);
+    }
+
+    private void creaProdotto() {
+        var prodotto = new Prodotto();
+
+        prodotto.setCodice("PROD-001");
+        prodotto.setNome("HP Notebook");
+        prodotto.setStock(10);
+
+        prodottoRepository.save(prodotto);
     }
 }

@@ -33,18 +33,6 @@ class ClienteControllerTest {
     @Autowired
     private ClienteRepository clienteRepository;
 
-    private void creaClienteSalvataggio() {
-        var cliente = new Cliente();
-
-        cliente.setNome("Manuel");
-        cliente.setCognome("Nucci");
-        cliente.setDataNascita(LocalDate.of(1993, 12, 26));
-        cliente.setCodiceFiscale("NCCMNL93T26A944D");
-        cliente.setEmail("manuel.nucci.52@gmail.com");
-
-        clienteRepository.save(cliente);
-    }
-
     @Test
     void crea() throws Exception {
         var request = new ClienteRequestDTO(
@@ -96,5 +84,17 @@ class ClienteControllerTest {
         mockMvc.perform(get("/api/clienti/email/{email}", "manuel.nucci.52@gmail.com"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.codiceFiscale", is("NCCMNL93T26A944D")));
+    }
+
+    private void creaClienteSalvataggio() {
+        var cliente = new Cliente();
+
+        cliente.setNome("Manuel");
+        cliente.setCognome("Nucci");
+        cliente.setDataNascita(LocalDate.of(1993, 12, 26));
+        cliente.setCodiceFiscale("NCCMNL93T26A944D");
+        cliente.setEmail("manuel.nucci.52@gmail.com");
+
+        clienteRepository.save(cliente);
     }
 }
