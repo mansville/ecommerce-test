@@ -5,9 +5,11 @@ import it.mansville.ecommercetest.model.DettaglioOrdine;
 import it.mansville.ecommercetest.model.Ordine;
 import it.mansville.ecommercetest.model.type.StatoOrdine;
 import it.mansville.ecommercetest.repository.OrdineRepository;
+import it.mansville.ecommercetest.repository.specification.OrdineSpecification;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,9 +19,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class OrdineServiceImpl implements OrdineService {
     private final OrdineRepository ordineRepository;
 
-    private final ClienteServiceImpl clienteService;
+    private final ClienteService clienteService;
 
-    private final ProdottoServiceImpl prodottoService;
+    private final ProdottoService prodottoService;
 
     @Transactional
     public Integer crea(CreaOrdineCommand command) {
@@ -44,14 +46,11 @@ public class OrdineServiceImpl implements OrdineService {
     }
 
     public Page<Ordine> listaConFiltro(String codiceFiscale, StatoOrdine stato, Pageable pageable) {
-        if (codiceFiscale == null || codiceFiscale.isBlank()) {
-            return ordineRepository.findAll(pageable);
-        }
-        if (stato == null) {
-            return ordineRepository.findByClienteCodiceFiscale(codiceFiscale, pageable);
-        }
+        var specification = Specification
+                .where(OrdineSpecification.withCodiceFiscale(codiceFiscale))
+                .and(OrdineSpecification.withStato(stato));
 
-        return ordineRepository.findByClienteCodiceFiscaleAndStato(codiceFiscale, stato, pageable);
+        return ordineRepository.findAll(specification, pageable);
     }
 
     public int totaleDaConsegnare() {

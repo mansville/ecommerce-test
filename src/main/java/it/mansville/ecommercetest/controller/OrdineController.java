@@ -46,12 +46,6 @@ public class OrdineController {
         return ResponseEntity.ok(ordineService.listaConFiltro(codiceFiscale, stato, pageable).map(ordineMapper::toDTO));
     }
 
-    @GetMapping("/da-consegnare")
-    @Operation(summary = "Restituisce il totale di tutti gli ordini eseguiti ma non ancora consegnati")
-    public ResponseEntity<Integer> contaDaConsegnare() {
-        return ResponseEntity.ok(ordineService.totaleDaConsegnare());
-    }
-
     @PostMapping("/{id}/consegna")
     @Operation(summary = "Cambia lo stato di uno specifico ordine, impostandolo come consegnato")
     public ResponseEntity<Void> consegna(@PathVariable @Positive Integer id) {

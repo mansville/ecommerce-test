@@ -23,7 +23,8 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @Transactional
 @SpringBootTest
@@ -75,27 +76,6 @@ class OrdineControllerTest {
                 .param("codiceFiscale", "NCCMNL93T26A944D"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content", hasSize(1)));
-    }
-
-    @Test
-    void contaDaConsegnare() throws Exception {
-        creaCliente();
-        creaProdotto();
-
-        var totaleString = mockMvc.perform(get("/api/ordini/da-consegnare"))
-                .andExpect(status().isOk())
-                .andReturn()
-                .getResponse()
-                .getContentAsString();
-        var totale = Integer.parseInt(totaleString);
-
-        mockMvc.perform(post("/api/ordini")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(new OrdineRequestDTO("NCCMNL93T26A944D", List.of(new DettaglioOrdineRequestDTO("PROD-001", 5))))))
-                .andExpect(status().isCreated());
-        mockMvc.perform(get("/api/ordini/da-consegnare"))
-                .andExpect(status().isOk())
-                .andExpect(content().string(String.valueOf(totale + 1)));
     }
 
     @Test

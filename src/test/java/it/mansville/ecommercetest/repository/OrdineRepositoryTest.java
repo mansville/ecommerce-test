@@ -5,10 +5,12 @@ import it.mansville.ecommercetest.model.DettaglioOrdine;
 import it.mansville.ecommercetest.model.Ordine;
 import it.mansville.ecommercetest.model.Prodotto;
 import it.mansville.ecommercetest.model.type.StatoOrdine;
+import it.mansville.ecommercetest.repository.specification.OrdineSpecification;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 
 import java.time.LocalDate;
 
@@ -52,7 +54,8 @@ class OrdineRepositoryTest {
         var ordineSaved = ordineRepository.save(ordine);
         assertThat(ordineSaved.getId()).isNotNull();
 
-        var ordini = ordineRepository.findByClienteCodiceFiscale("NCCMNL93T26A944D", Pageable.unpaged());
+        var specification = Specification.where(OrdineSpecification.withCodiceFiscale("NCCMNL93T26A944D"));
+        var ordini = ordineRepository.findAll(specification, Pageable.unpaged());
         assertThat(ordini.isEmpty()).isFalse();
 
         var ordinePerStato = ordineRepository.countByStato(StatoOrdine.CONSEGNATO);
