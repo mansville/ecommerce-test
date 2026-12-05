@@ -11,6 +11,8 @@ public interface ClienteService {
 
     Page<Cliente> lista(Pageable pageable);
 
+    Optional<Cliente> cercaPerId(Integer id);
+
     Optional<Cliente> cercaPerCodiceFiscale(String codiceFiscale);
 
     Optional<Cliente> cercaPerEmail(String email);

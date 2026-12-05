@@ -39,6 +39,10 @@ public class ClienteServiceImpl implements ClienteService {
         return clienteRepository.findAll(pageable);
     }
 
+    public Optional<Cliente> cercaPerId(Integer id) {
+        return clienteRepository.findById(id);
+    }
+
     public Optional<Cliente> cercaPerCodiceFiscale(String codiceFiscale) {
         return clienteRepository.findByCodiceFiscale(codiceFiscale);
     }

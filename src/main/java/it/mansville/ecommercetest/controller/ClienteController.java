@@ -7,16 +7,14 @@ import it.mansville.ecommercetest.dto.ClienteResponseDTO;
 import it.mansville.ecommercetest.mapper.ClienteMapper;
 import it.mansville.ecommercetest.service.ClienteService;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 @Validated
 @RestController
@@ -31,14 +29,29 @@ public class ClienteController {
     @PostMapping
     @Operation(summary = "Aggiunge un nuovo cliente, restituendo il suo id in caso di successo")
     public ResponseEntity<Integer> crea(@RequestBody @Valid ClienteRequestDTO clienteDTO) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(
-                clienteService.crea(clienteMapper.toEntity(clienteDTO)));
+        var id = clienteService.crea(clienteMapper.toEntity(clienteDTO));
+
+        return ResponseEntity.created(ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(id)
+                .toUri())
+                .body(id);
     }
 
     @GetMapping
     @Operation(summary = "Cerca tutti i clienti, restituendo una lista paginata")
     public ResponseEntity<Page<ClienteResponseDTO>> lista(Pageable pageable) {
         return ResponseEntity.ok(clienteService.lista(pageable).map(clienteMapper::toDTO));
+    }
+
+    @GetMapping("/{id}")
+    @Operation(summary = "Cerca un cliente con uno specifico id")
+    public ResponseEntity<ClienteResponseDTO> cercaPerId(@PathVariable @NotNull @Positive Integer id) {
+        return clienteService.cercaPerId(id)
+                .map(clienteMapper::toDTO)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @GetMapping("/codice-fiscale/{codiceFiscale}")

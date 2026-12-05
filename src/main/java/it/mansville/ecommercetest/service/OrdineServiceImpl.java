@@ -13,6 +13,8 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Optional;
+
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
@@ -53,8 +55,8 @@ public class OrdineServiceImpl implements OrdineService {
         return ordineRepository.findAll(specification, pageable);
     }
 
-    public int totaleDaConsegnare() {
-        return ordineRepository.countByStato(StatoOrdine.ORDINATO);
+    public Optional<Ordine> cercaPerId(Integer id) {
+        return ordineRepository.findById(id);
     }
 
     @Transactional

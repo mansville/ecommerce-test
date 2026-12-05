@@ -9,6 +9,8 @@ public interface ProdottoService {
 
     Page<Prodotto> lista(Pageable pageable);
 
+    Prodotto cercaPerId(Integer id);
+
     Prodotto cercaPerCodice(String codice);
 
     Prodotto aggiornaStock(String codice, Integer variazione);

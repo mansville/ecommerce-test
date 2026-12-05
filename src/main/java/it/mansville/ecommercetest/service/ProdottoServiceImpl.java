@@ -33,6 +33,10 @@ public class ProdottoServiceImpl implements ProdottoService {
         return prodottoRepository.findAll(pageable);
     }
 
+    public Prodotto cercaPerId(Integer id) {
+        return prodottoRepository.findById(id).orElse(null);
+    }
+
     public Prodotto cercaPerCodice(String codice) {
         return prodottoRepository.findByCodice(codice).orElse(null);
     }

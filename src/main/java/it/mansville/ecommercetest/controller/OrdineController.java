@@ -8,15 +8,16 @@ import it.mansville.ecommercetest.mapper.OrdineMapper;
 import it.mansville.ecommercetest.model.type.StatoOrdine;
 import it.mansville.ecommercetest.service.OrdineService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 @Validated
 @RestController
@@ -31,8 +32,14 @@ public class OrdineController {
     @PostMapping
     @Operation(summary = "Crea un nuovo ordine, restituendo il suo id in caso di successo e aggiornando lo stock dei prodotti richiesti")
     public ResponseEntity<Integer> crea(@RequestBody @Valid OrdineRequestDTO ordineDTO) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(
-                ordineService.crea(ordineMapper.toCommand(ordineDTO)));
+        var id = ordineService.crea(ordineMapper.toCommand(ordineDTO));
+
+        return ResponseEntity.created(ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(id)
+                .toUri())
+                .body(id);
     }
 
     @GetMapping
@@ -44,6 +51,15 @@ public class OrdineController {
             StatoOrdine stato,
             Pageable pageable) {
         return ResponseEntity.ok(ordineService.listaConFiltro(codiceFiscale, stato, pageable).map(ordineMapper::toDTO));
+    }
+
+    @GetMapping("/{id}")
+    @Operation(summary = "Cerca un ordine con uno specifico id")
+    public ResponseEntity<OrdineResponseDTO> cercaPerId(@PathVariable @NotNull @Positive Integer id) {
+        return ordineService.cercaPerId(id)
+                .map(ordineMapper::toDTO)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping("/{id}/consegna")

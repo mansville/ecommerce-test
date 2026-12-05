@@ -9,13 +9,15 @@ import it.mansville.ecommercetest.mapper.ProdottoMapper;
 import it.mansville.ecommercetest.service.ProdottoService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 @Validated
 @RestController
@@ -30,14 +32,32 @@ public class ProdottoController {
     @PostMapping
     @Operation(summary = "Aggiunge un nuovo prodotto, restituendo il suo id in caso di successo")
     public ResponseEntity<Integer> crea(@RequestBody @Valid ProdottoRequestDTO prodottoDTO) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(
-                prodottoService.crea(prodottoMapper.toEntity(prodottoDTO)));
+        var id = prodottoService.crea(prodottoMapper.toEntity(prodottoDTO));
+
+        return ResponseEntity.created(ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(id)
+                .toUri())
+                .body(id);
     }
 
     @GetMapping
     @Operation(summary = "Cerca tutti i prodotti, restituendo una lista paginata")
     public ResponseEntity<Page<ProdottoResponseDTO>> lista(Pageable pageable) {
         return ResponseEntity.ok(prodottoService.lista(pageable).map(prodottoMapper::toDTO));
+    }
+
+    @GetMapping("/{id}")
+    @Operation(summary = "Cerca un prodotto con uno specifico id")
+    public ResponseEntity<ProdottoResponseDTO> cercaPerId(@PathVariable @NotNull @Positive Integer id) {
+        var prodotto = prodottoService.cercaPerId(id);
+
+        if (prodotto == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(prodottoMapper.toDTO(prodotto));
     }
 
     @GetMapping("/{codice}")
