@@ -63,7 +63,7 @@ class ProdottoControllerTest {
     void cercaPerCodice() throws Exception {
         creaProdottoSalvataggio();
 
-        mockMvc.perform(get("/api/prodotti/{codice}", "PROD-001"))
+        mockMvc.perform(get("/api/prodotti/codice/{codice}", "PROD-001"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.codice", is("PROD-001")));
     }
@@ -72,7 +72,7 @@ class ProdottoControllerTest {
     void aggiornaStock() throws Exception {
         creaProdottoSalvataggio();
 
-        mockMvc.perform(patch("/api/prodotti/{codice}", "PROD-001")
+        mockMvc.perform(patch("/api/prodotti/codice/{codice}", "PROD-001")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(new AggiornaStockCommand(-15))))
                 .andExpect(status().isConflict());

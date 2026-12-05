@@ -60,7 +60,7 @@ public class ProdottoController {
         return ResponseEntity.ok(prodottoMapper.toDTO(prodotto));
     }
 
-    @GetMapping("/{codice}")
+    @GetMapping("/codice/{codice}")
     @Operation(summary = "Cerca un prodotto con uno specifico codice")
     public ResponseEntity<ProdottoResponseDTO> cercaPerCodice(@PathVariable @NotBlank String codice) {
         var prodotto = prodottoService.cercaPerCodice(codice);
@@ -72,7 +72,7 @@ public class ProdottoController {
         return ResponseEntity.ok(prodottoMapper.toDTO(prodotto));
     }
 
-    @PatchMapping("/{codice}")
+    @PatchMapping("/codice/{codice}")
     @Operation(summary = "Tenta l'aggiornamento dello stock di un prodotto con uno specifico codice, restituendo un riepilogo della situazione aggiornata")
     public ResponseEntity<ProdottoResponseDTO> aggiornaStock(
             @PathVariable @NotBlank String codice,
