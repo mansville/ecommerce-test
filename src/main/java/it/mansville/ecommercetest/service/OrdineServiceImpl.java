@@ -13,6 +13,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Comparator;
 import java.util.Optional;
 
 @Service
@@ -56,7 +57,7 @@ public class OrdineServiceImpl implements OrdineService {
     }
 
     public Optional<Ordine> cercaPerId(Integer id) {
-        return ordineRepository.findById(id);
+        return ordineRepository.findDetailFull(id);
     }
 
     @Transactional
@@ -70,7 +71,7 @@ public class OrdineServiceImpl implements OrdineService {
 
     @Transactional
     public void cancella(Integer ordineId) {
-        var ordine = ordineRepository.findById(ordineId)
+        var ordine = ordineRepository.findDetailWithoutCliente(ordineId)
                 .orElseThrow(() -> new IllegalArgumentException("Cancellazione fallita - Ordine %d non trovato"
                         .formatted(ordineId)));
 
@@ -79,9 +80,9 @@ public class OrdineServiceImpl implements OrdineService {
                     .formatted(ordineId));
         }
 
-        for (var dettaglio : ordine.getDettagli()) {
-            prodottoService.aggiornaStock(dettaglio.getProdotto().getCodice(), dettaglio.getQuantita());
-        }
+        ordine.getDettagli().stream()
+                .sorted(Comparator.comparingInt(d -> d.getProdotto().getId()))
+                .forEach(d -> prodottoService.aggiornaStock(d.getProdotto().getCodice(), d.getQuantita()));
 
         ordineRepository.delete(ordine);
     }

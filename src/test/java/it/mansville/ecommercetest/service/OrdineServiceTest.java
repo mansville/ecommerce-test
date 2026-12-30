@@ -70,9 +70,9 @@ class OrdineServiceTest {
 
         clearInvocations(prodottoService);
         ordine.setStato(StatoOrdine.CONSEGNATO);
-        when(ordineRepository.findById(1)).thenReturn(Optional.of(ordine));
+        when(ordineRepository.findDetailWithoutCliente(1)).thenReturn(Optional.of(ordine));
         assertThatThrownBy(() -> ordineService.cancella(1)).isInstanceOf(IllegalArgumentException.class);
-        verify(ordineRepository).findById(1);
+        verify(ordineRepository).findDetailWithoutCliente(1);
         verify(ordineRepository, never()).delete((Ordine) any());
         verifyNoInteractions(prodottoService);
     }

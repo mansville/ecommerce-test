@@ -30,7 +30,7 @@ public class Ordine {
     @Column(name = "VERSION")
     private Integer version;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "ID_CLIENTE")
     private Cliente cliente;
 

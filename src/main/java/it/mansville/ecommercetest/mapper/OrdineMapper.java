@@ -2,6 +2,7 @@ package it.mansville.ecommercetest.mapper;
 
 import it.mansville.ecommercetest.command.CreaOrdineCommand;
 import it.mansville.ecommercetest.dto.DettaglioOrdineRequestDTO;
+import it.mansville.ecommercetest.dto.OrdineDetailResponseDTO;
 import it.mansville.ecommercetest.dto.OrdineRequestDTO;
 import it.mansville.ecommercetest.dto.OrdineResponseDTO;
 import it.mansville.ecommercetest.model.Ordine;
@@ -21,6 +22,12 @@ public interface OrdineMapper {
     @Mapping(target = "cognomeCliente", source = "cliente.cognome")
     @Mapping(target = "emailCliente", source = "cliente.email")
     OrdineResponseDTO toDTO(Ordine ordine);
+
+    @Mapping(target = "idCliente", source = "cliente.id")
+    @Mapping(target = "nomeCliente", source = "cliente.nome")
+    @Mapping(target = "cognomeCliente", source = "cliente.cognome")
+    @Mapping(target = "emailCliente", source = "cliente.email")
+    OrdineDetailResponseDTO toDetailDTO(Ordine ordine);
 
     CreaOrdineCommand toCommand(OrdineRequestDTO request);
 

@@ -9,13 +9,13 @@ import it.mansville.ecommercetest.model.type.StatoOrdine;
 import it.mansville.ecommercetest.repository.ClienteRepository;
 import it.mansville.ecommercetest.repository.OrdineRepository;
 import it.mansville.ecommercetest.repository.ProdottoRepository;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -26,7 +26,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@Transactional
 @SpringBootTest
 @AutoConfigureMockMvc
 class OrdineControllerTest {
@@ -43,6 +42,13 @@ class OrdineControllerTest {
 
     @Autowired
     private OrdineRepository ordineRepository;
+
+    @AfterEach
+    void clean() {
+        ordineRepository.deleteAllInBatch();
+        clienteRepository.deleteAllInBatch();
+        prodottoRepository.deleteAllInBatch();
+    }
 
     @Test
     void crea() throws Exception {

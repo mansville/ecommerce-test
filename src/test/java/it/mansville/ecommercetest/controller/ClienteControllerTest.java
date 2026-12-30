@@ -5,13 +5,13 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import it.mansville.ecommercetest.dto.ClienteRequestDTO;
 import it.mansville.ecommercetest.model.Cliente;
 import it.mansville.ecommercetest.repository.ClienteRepository;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 
@@ -21,7 +21,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@Transactional
 @SpringBootTest
 @AutoConfigureMockMvc
 class ClienteControllerTest {
@@ -32,6 +31,11 @@ class ClienteControllerTest {
 
     @Autowired
     private ClienteRepository clienteRepository;
+
+    @AfterEach
+    void clean() {
+        clienteRepository.deleteAllInBatch();
+    }
 
     @Test
     void crea() throws Exception {

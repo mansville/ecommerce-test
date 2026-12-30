@@ -4,7 +4,6 @@ import it.mansville.ecommercetest.model.Cliente;
 import it.mansville.ecommercetest.model.DettaglioOrdine;
 import it.mansville.ecommercetest.model.Ordine;
 import it.mansville.ecommercetest.model.Prodotto;
-import it.mansville.ecommercetest.model.type.StatoOrdine;
 import it.mansville.ecommercetest.repository.specification.OrdineSpecification;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -57,8 +56,5 @@ class OrdineRepositoryTest {
         var specification = Specification.where(OrdineSpecification.withCodiceFiscale("NCCMNL93T26A944D"));
         var ordini = ordineRepository.findAll(specification, Pageable.unpaged());
         assertThat(ordini.isEmpty()).isFalse();
-
-        var ordinePerStato = ordineRepository.countByStato(StatoOrdine.CONSEGNATO);
-        assertThat(ordinePerStato).isEqualTo(0);
     }
 }

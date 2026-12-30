@@ -2,6 +2,7 @@ package it.mansville.ecommercetest.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import it.mansville.ecommercetest.dto.OrdineDetailResponseDTO;
 import it.mansville.ecommercetest.dto.OrdineRequestDTO;
 import it.mansville.ecommercetest.dto.OrdineResponseDTO;
 import it.mansville.ecommercetest.mapper.OrdineMapper;
@@ -55,9 +56,9 @@ public class OrdineController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Cerca un ordine con uno specifico id")
-    public ResponseEntity<OrdineResponseDTO> cercaPerId(@PathVariable @NotNull @Positive Integer id) {
+    public ResponseEntity<OrdineDetailResponseDTO> cercaPerId(@PathVariable @NotNull @Positive Integer id) {
         return ordineService.cercaPerId(id)
-                .map(ordineMapper::toDTO)
+                .map(ordineMapper::toDetailDTO)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
@@ -72,7 +73,7 @@ public class OrdineController {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "Tenta la cancellazione di un ordine ancora non consegnato, reimpostando gli stock dei relativi prodotti")
-    public ResponseEntity<Void> delete(@PathVariable @Positive Integer id) {
+    public ResponseEntity<Void> cancella(@PathVariable @Positive Integer id) {
         ordineService.cancella(id);
 
         return ResponseEntity.noContent().build();
